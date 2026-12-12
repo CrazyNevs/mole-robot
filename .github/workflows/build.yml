@@ -1,0 +1,51 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # alle Tags nötig, um die kommende Version zu berechnen
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - name: Versionslogik prüfen
+        run: .github/scripts/test-version.sh
+      - name: Test-Version berechnen (kommende Release-Version + -test)
+        id: version
+        env:
+          # Branch-Name nur über env übergeben, nie direkt in das Skript einsetzen.
+          HEAD_REF: ${{ github.head_ref || github.ref_name }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: echo "version=$(.github/scripts/version.sh test)" >> "$GITHUB_OUTPUT"
+      - name: Bauen
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: ./gradlew build -Pmod_version="$VERSION"
+      - name: Automatische Spieltests
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: ./gradlew runGameTest -Pmod_version="$VERSION"
+      - name: Artefakt-Namen aus dem Branch ableiten (Schrägstriche sind nicht erlaubt)
+        id: branch
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: echo "name=${BRANCH//\//-}" >> "$GITHUB_OUTPUT"
+      - name: Fertige Mod-Datei als Download bereitstellen
+        uses: actions/upload-artifact@v4
+        with:
+          # Pro Branch ein eigener Name, damit man die Testversion eines PRs eindeutig findet.
+          name: bohrroboter-jar-${{ steps.branch.outputs.name }}
+          # Nur die fertige Mod, nicht die -sources.jar
+          path: |
+            build/libs/*.jar
+            !build/libs/*-sources.jar
+          if-no-files-found: error
+          retention-days: 30

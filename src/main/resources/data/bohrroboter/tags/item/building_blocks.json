@@ -1,0 +1,26 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:cobblestone",
+    "minecraft:mossy_cobblestone",
+    "minecraft:stone",
+    "minecraft:stone_bricks",
+    "minecraft:cobbled_deepslate",
+    "minecraft:deepslate",
+    "minecraft:deepslate_bricks",
+    "minecraft:andesite",
+    "minecraft:diorite",
+    "minecraft:granite",
+    "minecraft:tuff",
+    "minecraft:bricks",
+    "minecraft:sandstone",
+    "minecraft:red_sandstone",
+    "minecraft:netherrack",
+    "minecraft:blackstone",
+    "minecraft:end_stone",
+    "minecraft:dirt",
+    "minecraft:oak_planks",
+    "minecraft:spruce_planks",
+    "minecraft:birch_planks"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+	"schemaVersion": 1,
+	"id": "bohrroboter-test",
+	"version": "1.0.0",
+	"name": "Bohrroboter Tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-client-gametest": ["de.bohrroboter.test.VisualClientTest", "de.bohrroboter.test.ReleaseScreenshotsTest"],
+		"fabric-gametest": ["de.bohrroboter.test.BasicTests", "de.bohrroboter.test.RobotItemTests", "de.bohrroboter.test.DrillTests", "de.bohrroboter.test.ConsumptionTests", "de.bohrroboter.test.SettingsTests", "de.bohrroboter.test.ResumeTests", "de.bohrroboter.test.SecurityTests", "de.bohrroboter.test.RailTests", "de.bohrroboter.test.DebugTests", "de.bohrroboter.test.EffectsTests", "de.bohrroboter.test.NamingTests", "de.bohrroboter.test.ScenarioTests", "de.bohrroboter.test.HeatTests"]
+	},
+	"depends": {
+		"bohrroboter": "*"
+	}
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": "minecraft:chest",
+    "B": "minecraft:iron_block",
+    "P": "minecraft:iron_pickaxe",
+    "F": "minecraft:furnace",
+    "K": "minecraft:piston",
+    "H": "minecraft:iron_chain"
+  },
+  "pattern": [
+    "CPC",
+    "FBK",
+    "HHH"
+  ],
+  "result": {
+    "id": "bohrroboter:drill_robot"
+  }
+}

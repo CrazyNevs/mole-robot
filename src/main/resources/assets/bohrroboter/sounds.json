@@ -1,0 +1,26 @@
+{
+  "entity.drill_robot.drill": {
+    "subtitle": "subtitles.bohrroboter.drill",
+    "sounds": [
+      "bohrroboter:entity/drill_robot/drill"
+    ]
+  },
+  "entity.drill_robot.drive": {
+    "subtitle": "subtitles.bohrroboter.drive",
+    "sounds": [
+      "bohrroboter:entity/drill_robot/drive"
+    ]
+  },
+  "entity.drill_robot.start": {
+    "subtitle": "subtitles.bohrroboter.start",
+    "sounds": [
+      "bohrroboter:entity/drill_robot/start"
+    ]
+  },
+  "entity.drill_robot.stop": {
+    "subtitle": "subtitles.bohrroboter.stop",
+    "sounds": [
+      "bohrroboter:entity/drill_robot/stop"
+    ]
+  }
+}

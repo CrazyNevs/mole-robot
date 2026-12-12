@@ -1,0 +1,20 @@
+{
+	"schemaVersion": 1,
+	"id": "bohrroboter",
+	"version": "${version}",
+	"name": "Maulwurf",
+	"description": "Maulwurf – Tunnel Boring Robot: Ein selbstfahrender Tunnelbohrroboter, der Minentunnel gräbt, sichert und Schienen verlegt. / A self-driving tunnel boring robot that digs, secures and lays rails.",
+	"authors": ["Sonaxx"],
+	"license": "All-Rights-Reserved",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["de.bohrroboter.BohrroboterMod"],
+		"client": ["de.bohrroboter.client.BohrroboterClient"]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
