@@ -1,6 +1,6 @@
 # Entwicklung (Bauen, Testen, Projektaufbau)
 
-Diese Seite richtet sich an Mitwirkende. Für Spielende siehe die [README](../README.md).
+Diese Seite richtet sich an Mitwirkende. Für Spielende siehe die [README](../README.de.md) (deutsch) oder [README (English)](../README.md).
 
 ## Versionen
 
