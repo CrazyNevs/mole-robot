@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/release/banner.png" alt="Maulwurf – Tunnel Boring Robot" width="100%">
+  <img src="docs/images/release/banner_en.png" alt="Mole Robot – Tunnel Boring Robot" width="100%">
 </p>
 
 <p align="center">
@@ -9,7 +9,9 @@
   <img alt="License All Rights Reserved" src="https://img.shields.io/badge/License-All%20Rights%20Reserved-red">
 </p>
 
-**English** · [Deutsch](#deutsch)
+🇬🇧 **English** · [🇩🇪 Deutsch](#deutsch)
+
+<a id="english"></a>
 
 # Maulwurf – Tunnel Boring Robot
 
@@ -159,6 +161,12 @@ see also [CONTRIBUTING.md](CONTRIBUTING.md).
 ---
 
 <a id="deutsch"></a>
+
+<p align="center">
+  <img src="docs/images/release/banner_de.png" alt="Maulwurf – Tunnelbohrroboter" width="100%">
+</p>
+
+[🇬🇧 English](#english) · 🇩🇪 **Deutsch**
 
 # Maulwurf – Tunnelbohrroboter (Deutsch)
 
