@@ -8,6 +8,7 @@
   "message.bohrroboter.not_idle": "The mole robot is still working and cannot be picked up.",
   "gui.bohrroboter.tab.yield": "Yield",
   "gui.bohrroboter.tab.supply": "Supply",
+  "gui.bohrroboter.build_chest": "Building blocks",
   "gui.bohrroboter.tab.control": "Control",
   "gui.bohrroboter.yield_chest": "Yield Chest",
   "gui.bohrroboter.supply_chest": "Supply Chest",

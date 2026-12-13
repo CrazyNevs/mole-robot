@@ -285,6 +285,9 @@ public class DrillRobotEntity extends Entity implements ExtendedMenuProvider<Int
 	public void tick() {
 		super.tick();
 		if (this.level() instanceof ServerLevel serverLevel) {
+			for (ItemStack drop : this.inventories.takePendingDrops()) {
+				spawnAtLocation(serverLevel, drop);
+			}
 			this.controller.tick(serverLevel);
 			updateMotionFlags();
 			this.effects.tick(serverLevel, this);

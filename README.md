@@ -27,7 +27,7 @@ a player would, including enchantments and tool wear, so there are no shortcuts 
   forward and backward, or just driving through finished tunnels.
 - **Mines like a player.** Mining time, drops, Fortune, Silk Touch and tool wear use the normal Minecraft rules for the pickaxe in
   its supply chest. It picks a suitable pickaxe per block and switches when one breaks.
-- **Yield chest and supply chest** with 54 slots each, plus a fuel chamber (coal, charcoal and other fuels burn for steps and blocks).
+- **Yield chest** (54 slots) and **supply chest** (27 slots), a **building-block row** (9 slots, in the Supply tab; the robot builds bridges and patches holes from it first), plus a fuel chamber (coal, charcoal and other fuels burn for steps and blocks).
 - **Safe tunnels.** Bridges over gaps and drops, seals lava and water with building blocks (glass with the "Glass tunnel" switch), closes holes after falling
   gravel, waits for creatures in its way, and stops with a readable reason instead of doing something dangerous.
   Spawners and containers are never mined.

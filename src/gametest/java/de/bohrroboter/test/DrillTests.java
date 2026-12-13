@@ -356,21 +356,22 @@ public class DrillTests {
 		helper.succeed();
 	}
 
-	/** Versorgungskiste hat wie die Ertragskiste 54 Plaetze; ein aelteres Item mit 27 Eintraegen laedt ohne Verlust. */
+	/** Versorgungskiste ist eine halbe Kiste (27); Items aus Plaetzen ab 28 (Version 1.0) wandern in die Ertragskiste. */
 	@GameTest(maxTicks = 5)
-	public void supplyChestHas54SlotsAndOldItemsLoad(GameTestHelper helper) {
+	public void supplyChestHas27SlotsAndOldItemsMove(GameTestHelper helper) {
 		var inventories = new de.bohrroboter.entity.RobotInventories();
-		check(helper, inventories.supply().getContainerSize() == 54, "Versorgungskiste " + inventories.supply().getContainerSize());
+		check(helper, inventories.supply().getContainerSize() == 27, "Versorgungskiste " + inventories.supply().getContainerSize());
 		java.util.List<ItemStack> old = new java.util.ArrayList<>();
-		for (int i = 0; i < 27; i++) {
-			old.add(i == 26 ? new ItemStack(Items.RAIL, 7) : ItemStack.EMPTY);
+		for (int i = 0; i < 54; i++) {
+			old.add(i == 5 ? new ItemStack(Items.RAIL, 7) : i == 40 ? new ItemStack(Items.TORCH, 5) : ItemStack.EMPTY);
 		}
 		var contents = new de.bohrroboter.item.RobotContents(java.util.List.of(), old);
 		check(helper, contents.supply().size() == 54, "Liste " + contents.supply().size());
 		inventories.fromContents(contents);
-		check(helper, inventories.supply().getItem(26).is(Items.RAIL) && inventories.supply().getItem(26).getCount() == 7, "Schienen fehlen");
-		inventories.supply().setItem(53, new ItemStack(Items.TORCH, 5));
-		check(helper, inventories.toContents().supply().get(53).is(Items.TORCH), "Platz 53 geht verloren");
+		check(helper, inventories.supply().getItem(5).is(Items.RAIL) && inventories.supply().getItem(5).getCount() == 7, "Schienen fehlen");
+		check(helper, inventories.yield().getItem(0).is(Items.TORCH) && inventories.yield().getItem(0).getCount() == 5, "Fackeln aus Platz 41 nicht in der Ertragskiste");
+		check(helper, inventories.takePendingDrops().isEmpty(), "Unerwartete Abwurfliste");
+		check(helper, inventories.toContents().supply().size() == 27, "Neue Items speichern 27 Plaetze");
 		helper.succeed();
 	}
 }

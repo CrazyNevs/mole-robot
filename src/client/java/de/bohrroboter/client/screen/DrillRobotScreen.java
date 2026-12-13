@@ -453,16 +453,21 @@ public class DrillRobotScreen extends AbstractContainerScreen<DrillRobotMenu> {
 		// Slot-Hintergruende (nur fuer aktive Slots)
 		for (Slot slot : this.menu.slots) {
 			if (slot.isActive()) {
-				slotBackground(graphics, x + slot.x - 1, y + slot.y - 1);
+				boolean build = slot.index >= 0 && slot.container == this.menu.slots.get(DrillRobotMenu.BUILD_START).container;
+				slotBackground(graphics, x + slot.x - 1, y + slot.y - 1, build ? 0xFFB59B6A : 0xFF8B8B8B);
 			}
 		}
 	}
 
 	/** Eingelassenes 18er-Feld wie im Vanilla-Inventar. */
 	private static void slotBackground(GuiGraphicsExtractor graphics, int sx, int sy) {
+		slotBackground(graphics, sx, sy, 0xFF8B8B8B);
+	}
+
+	private static void slotBackground(GuiGraphicsExtractor graphics, int sx, int sy, int fill) {
 		graphics.fill(sx, sy, sx + 18, sy + 18, 0xFF373737);
 		graphics.fill(sx + 1, sy + 1, sx + 18, sy + 18, 0xFFFFFFFF);
-		graphics.fill(sx + 1, sy + 1, sx + 17, sy + 17, 0xFF8B8B8B);
+		graphics.fill(sx + 1, sy + 1, sx + 17, sy + 17, fill);
 	}
 
 	/** Dunkle Leiste (Balkenhintergrund). */
@@ -505,6 +510,12 @@ public class DrillRobotScreen extends AbstractContainerScreen<DrillRobotMenu> {
 		int tab = this.menu.getTab();
 		if (tab == DrillRobotMenu.TAB_YIELD || tab == DrillRobotMenu.TAB_SUPPLY) {
 			graphics.text(this.font, this.playerInventoryTitle, 8, DrillRobotMenu.INVENTORY_Y - 10, TEXT, false);
+			if (tab == DrillRobotMenu.TAB_SUPPLY) {
+				graphics.text(this.font, text("gui.bohrroboter.build_chest"), 8, DrillRobotMenu.BUILD_LABEL_Y, TEXT, false);
+				// Trennlinie (Vanilla-Stil: dunkel, darunter hell) zwischen Baukiste und Spielerinventar
+				graphics.fill(8, DrillRobotMenu.SEPARATOR_Y, WIDTH - 8, DrillRobotMenu.SEPARATOR_Y + 1, 0xFF8B8B8B);
+				graphics.fill(8, DrillRobotMenu.SEPARATOR_Y + 1, WIDTH - 8, DrillRobotMenu.SEPARATOR_Y + 2, 0xFFFFFFFF);
+			}
 			return;
 		}
 		DrillRobotEntity robot = robot();

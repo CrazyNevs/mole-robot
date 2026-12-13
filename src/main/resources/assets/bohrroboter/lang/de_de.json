@@ -8,6 +8,7 @@
   "message.bohrroboter.not_idle": "Der Maulwurf arbeitet noch und kann nicht eingesammelt werden.",
   "gui.bohrroboter.tab.yield": "Ertrag",
   "gui.bohrroboter.tab.supply": "Vorrat",
+  "gui.bohrroboter.build_chest": "Baublöcke",
   "gui.bohrroboter.tab.control": "Steuerung",
   "gui.bohrroboter.yield_chest": "Ertragskiste",
   "gui.bohrroboter.supply_chest": "Versorgungskiste",
