@@ -31,6 +31,10 @@ public final class BuildService {
 	public static final TagKey<Item> GLASS_BLOCKS =
 			TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("bohrroboter", "glass_blocks"));
 
+	/** Billige Steine, die der Roboter als Notbehelf aus der Ertragskiste verbauen darf (nie Erze, Kuehlmittel oder Wertvolles). */
+	public static final TagKey<Item> CHEAP_FILL_BLOCKS =
+			TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("bohrroboter", "cheap_fill_blocks"));
+
 	private BuildService() {
 	}
 
@@ -54,6 +58,10 @@ public final class BuildService {
 
 	static boolean isBuilding(ItemStack stack, de.bohrroboter.config.BohrConfig config) {
 		if (!(stack.getItem() instanceof BlockItem blockItem)) {
+			return false;
+		}
+		// Kuehlmittel (Eis, Packeis, Blaueis, Schneeblock) wird nie verbaut, auch nicht ueber extraBuildBlocks.
+		if (config.coolants.containsKey(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).toString())) {
 			return false;
 		}
 		Block block = blockItem.getBlock();
@@ -129,24 +137,27 @@ public final class BuildService {
 	 * Setzt einen normalen Baublock (nie Glas) fuer Bruecken und Loecher in Wand, Decke und Boden. Er soll zur Umgebung
 	 * passen ({@code preferred}, meist der haeufigste Nachbarblock). Reihenfolge: bei {@code yieldFirst} (Loecher
 	 * schliessen) zuerst ein passender Block aus der Ertragskiste, dann die Versorgungskiste (passend, dann beliebig);
-	 * sonst (Bruecken) zuerst die Versorgungskiste, danach noch ein passender Block aus der Ertragskiste.
+	 * sonst (Bruecken) zuerst die Versorgungskiste, danach ein billiger Stein aus der Ertragskiste. Aus der Ertragskiste
+	 * werden nur Bloecke des Tags {@code bohrroboter:cheap_fill_blocks} genommen; Kuehlmittel nie.
 	 * Liefert false, wenn nichts da ist: der Roboter muss dann anhalten.
 	 */
 	public static boolean placeBuild(ServerLevel level, Container supply, @Nullable Container yield, BlockPos pos,
 			@Nullable Item preferred, boolean yieldFirst, de.bohrroboter.config.BohrConfig config) {
 		boolean useYield = yield != null && config.buildFromYield;
-		if (useYield && yieldFirst && preferred != null && placeFrom(level, yield, pos, preferred, true, config)) {
+		// Ertragskiste: nur billige Steine (Tag cheap_fill_blocks), passendes Material zuerst, dann beliebiger billiger Stein.
+		if (useYield && yieldFirst && placeFrom(level, yield, pos, preferred, true, true, config)) {
 			return true;
 		}
-		if (placeFrom(level, supply, pos, preferred, false, config)) {
+		if (placeFrom(level, supply, pos, preferred, false, false, config)) {
 			return true;
 		}
-		return useYield && !yieldFirst && preferred != null && placeFrom(level, yield, pos, preferred, true, config);
+		return useYield && (placeFrom(level, yield, pos, preferred, true, true, config)
+				|| placeFrom(level, yield, pos, null, false, true, config));
 	}
 
 	/** Setzt einen erlaubten Baublock aus {@code from}; {@code strict}: nur passendes Material, sonst erst passendes, dann beliebiges. */
 	private static boolean placeFrom(ServerLevel level, Container from, BlockPos pos, @Nullable Item preferred, boolean strict,
-			de.bohrroboter.config.BohrConfig config) {
+			boolean cheapOnly, de.bohrroboter.config.BohrConfig config) {
 		int slot = -1;
 		for (int pass = 0; pass < 2 && slot < 0; pass++) {
 			if (pass == 1 && (strict || preferred == null)) {
@@ -154,7 +165,7 @@ public final class BuildService {
 			}
 			for (int i = 0; i < from.getContainerSize(); i++) {
 				ItemStack stack = from.getItem(i);
-				if (!stack.isEmpty() && isBuilding(stack, config) && (pass == 1 || matches(stack, preferred) && preferred != null || preferred == null)) {
+				if (!stack.isEmpty() && isBuilding(stack, config) && (!cheapOnly || stack.is(CHEAP_FILL_BLOCKS)) && (pass == 1 || matches(stack, preferred) && preferred != null || preferred == null)) {
 					slot = i;
 					break;
 				}
