@@ -401,11 +401,29 @@ public class SecurityTests {
 		yield.addItem(new ItemStack(Items.IRON_ORE, 4));
 		yield.addItem(new ItemStack(Items.DIRT, 4));
 		BlockPos pos = helper.absolutePos(new BlockPos(1, 1, 1));
-		check(helper, !de.bohrroboter.logic.BuildService.placeBuild(helper.getLevel(), supply, yield, pos, Items.DIRT, false, config), "Nicht-Stein aus Ertragskiste verbaut");
+		check(helper, !de.bohrroboter.logic.BuildService.placeBuild(helper.getLevel(), null, supply, yield, pos, Items.DIRT, false, config), "Nicht-Stein aus Ertragskiste verbaut");
 		yield.addItem(new ItemStack(Items.COBBLESTONE, 2));
-		check(helper, de.bohrroboter.logic.BuildService.placeBuild(helper.getLevel(), supply, yield, pos, Items.DIRT, false, config), "Bruchstein nicht verbaut");
+		check(helper, de.bohrroboter.logic.BuildService.placeBuild(helper.getLevel(), null, supply, yield, pos, Items.DIRT, false, config), "Bruchstein nicht verbaut");
 		check(helper, helper.getLevel().getBlockState(pos).is(Blocks.COBBLESTONE), "Kein Bruchstein gesetzt");
 		check(helper, count(yield, Items.ICE) == 4 && count(yield, Items.IRON_ORE) == 4 && count(yield, Items.DIRT) == 4, "Falsches Material entnommen");
+		helper.succeed();
+	}
+
+	/** Die Baukiste hat Vorrang vor der Versorgungskiste; leer faellt der Roboter auf die Versorgungskiste zurueck. */
+	@GameTest
+	public void buildChestHasPriority(GameTestHelper helper) {
+		BohrConfig config = fastConfig();
+		net.minecraft.world.SimpleContainer build = new net.minecraft.world.SimpleContainer(9);
+		net.minecraft.world.SimpleContainer supply = new net.minecraft.world.SimpleContainer(9);
+		build.addItem(new ItemStack(Items.ANDESITE, 1));
+		build.addItem(new ItemStack(Items.ICE, 4));
+		supply.addItem(new ItemStack(Items.COBBLESTONE, 4));
+		BlockPos pos = helper.absolutePos(new BlockPos(1, 1, 1));
+		check(helper, de.bohrroboter.logic.BuildService.placeBuild(helper.getLevel(), build, supply, null, pos, null, false, config), "Nichts verbaut");
+		check(helper, helper.getLevel().getBlockState(pos).is(Blocks.ANDESITE), "Baukiste nicht zuerst: " + helper.getLevel().getBlockState(pos));
+		BlockPos pos2 = helper.absolutePos(new BlockPos(1, 1, 2));
+		check(helper, de.bohrroboter.logic.BuildService.placeBuild(helper.getLevel(), build, supply, null, pos2, null, false, config), "Kein Fallback");
+		check(helper, helper.getLevel().getBlockState(pos2).is(Blocks.COBBLESTONE), "Kuehlmittel aus der Baukiste verbaut: " + helper.getLevel().getBlockState(pos2));
 		helper.succeed();
 	}
 

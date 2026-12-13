@@ -847,7 +847,7 @@ public class DrillController {
 
 	/** Baut Brueckenteile und schliesst Loecher mit normalem Baumaterial (nie Glas) passend zur Umgebung. */
 	private boolean build(ServerLevel level, BlockPos pos, boolean yieldFirst) {
-		return BuildService.placeBuild(level, this.robot.getInventories().supply(), this.robot.getInventories().yield(), pos,
+		return BuildService.placeBuild(level, this.robot.getInventories().build(), this.robot.getInventories().supply(), this.robot.getInventories().yield(), pos,
 				BuildService.neighborMaterial(level, pos), yieldFirst, cfg());
 	}
 
@@ -883,7 +883,7 @@ public class DrillController {
 					// Abdichtung in der Front wird gleich wieder abgebaut: kein Glas, sondern das billige Material der Umgebung.
 					boolean temporary = front.contains(pos);
 					boolean ok = temporary
-							? BuildService.placeBuild(level, this.robot.getInventories().supply(), null, pos, BuildService.neighborMaterial(level, pos), false, cfg())
+							? BuildService.placeBuild(level, this.robot.getInventories().build(), this.robot.getInventories().supply(), null, pos, BuildService.neighborMaterial(level, pos), false, cfg())
 							: seal(level, pos);
 					if (!ok) {
 						stopWith(StopReason.NO_BUILD_BLOCK);

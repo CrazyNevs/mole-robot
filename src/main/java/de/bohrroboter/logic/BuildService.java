@@ -135,14 +135,18 @@ public final class BuildService {
 
 	/**
 	 * Setzt einen normalen Baublock (nie Glas) fuer Bruecken und Loecher in Wand, Decke und Boden. Er soll zur Umgebung
-	 * passen ({@code preferred}, meist der haeufigste Nachbarblock). Reihenfolge: bei {@code yieldFirst} (Loecher
+	 * passen ({@code preferred}, meist der haeufigste Nachbarblock). Reihenfolge: zuerst die Baukiste {@code build}; dann bei {@code yieldFirst} (Loecher
 	 * schliessen) zuerst ein passender Block aus der Ertragskiste, dann die Versorgungskiste (passend, dann beliebig);
 	 * sonst (Bruecken) zuerst die Versorgungskiste, danach ein billiger Stein aus der Ertragskiste. Aus der Ertragskiste
 	 * werden nur Bloecke des Tags {@code bohrroboter:cheap_fill_blocks} genommen; Kuehlmittel nie.
 	 * Liefert false, wenn nichts da ist: der Roboter muss dann anhalten.
 	 */
-	public static boolean placeBuild(ServerLevel level, Container supply, @Nullable Container yield, BlockPos pos,
+	public static boolean placeBuild(ServerLevel level, @Nullable Container build, Container supply, @Nullable Container yield, BlockPos pos,
 			@Nullable Item preferred, boolean yieldFirst, de.bohrroboter.config.BohrConfig config) {
+		// Baukiste zuerst: die Bloecke, die der Spieler bewusst als Baumaterial hineingelegt hat.
+		if (build != null && placeFrom(level, build, pos, preferred, false, false, config)) {
+			return true;
+		}
 		boolean useYield = yield != null && config.buildFromYield;
 		// Ertragskiste: nur billige Steine (Tag cheap_fill_blocks), passendes Material zuerst, dann beliebiger billiger Stein.
 		if (useYield && yieldFirst && placeFrom(level, yield, pos, preferred, true, true, config)) {

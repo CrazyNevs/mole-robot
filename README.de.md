@@ -27,7 +27,7 @@ Er baut ab wie ein Spieler, mit Verzauberungen und Werkzeugabnutzung, ohne Abkü
   rückwärts oder nur Fahren durch fertige Tunnel.
 - **Abbau wie beim Spieler:** Abbauzeit, Drops, Glück, Behutsamkeit und Abnutzung laufen über die normalen Minecraft-Regeln der Spitzhacke
   in der Versorgungskiste. Er wählt je Block die passende Spitzhacke und wechselt, wenn eine bricht.
-- **Ertragskiste und Versorgungskiste** mit je 54 Plätzen, dazu eine Brennkammer.
+- **Ertragskiste** (54 Plätze) und **Versorgungskiste** (27 Plätze), dazu eine **Baublock-Reihe** (9 Plätze im Tab Vorrat; daraus baut der Roboter Brücken und schließt Löcher zuerst) und eine Brennkammer.
 - **Sichere Tunnel:** Brücken über Abgründe, Lava und Wasser werden mit Baublöcken (mit dem Schalter „Glastunnel“ aus Glas) abgedichtet, Löcher nach herabfallendem
   Kies geschlossen, Lebewesen im Weg abgewartet, bei Problemen hält er mit lesbarem Grund an. Spawner und Behälter baut er nie ab.
 - **Schienen und Antriebsschienen** hinter ihm, auf Wunsch mit Schotterbett, ein oder zwei Gleise (ab Breite 5), Strom aus Redstone-Blöcken oder Fackeln.

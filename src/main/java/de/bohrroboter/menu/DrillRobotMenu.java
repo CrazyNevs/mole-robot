@@ -32,6 +32,15 @@ public class DrillRobotMenu extends AbstractContainerMenu {
 	/** Filterplaetze (Geisterplaetze) im Tab Optionen, hinter der Brennkammer. */
 	public static final int FILTER_SLOTS = RobotInventories.FILTER_SIZE;
 	public static final int FILTER_START = FUEL_START + FUEL_SLOTS;
+	/** Baukiste (Tab Vorrat, Reihe unter der Vorratskiste): bevorzugte Baubloecke. */
+	public static final int BUILD_SLOTS = RobotInventories.BUILD_SIZE;
+	public static final int BUILD_START = FILTER_START + FILTER_SLOTS;
+	public static final int BUILD_X = 8;
+	public static final int BUILD_Y = 103;
+	/** Beschriftung ("Baubloecke") der Baukisten-Reihe, direkt ueber den Slots. */
+	public static final int BUILD_LABEL_Y = 93;
+	/** Trennlinie zwischen Baukiste und Spielerinventar im Tab Vorrat. */
+	public static final int SEPARATOR_Y = 132;
 	public static final int FILTER_X = 8;
 	public static final int FILTER_Y = 190;
 	/** Lage der Brennkammer-Plaetze im Tab "Steuerung" (unter der Brennstoff-Anzeige). */
@@ -62,16 +71,16 @@ public class DrillRobotMenu extends AbstractContainerMenu {
 	public DrillRobotMenu(int containerId, Inventory inventory, Integer robotId) {
 		this(containerId, inventory, robotId,
 				inventory.player.level().getEntity(robotId) instanceof DrillRobotEntity r ? r : null,
-				new SimpleContainer(YIELD_SLOTS), new SimpleContainer(SLOTS_PER_CHEST), new SimpleContainer(FUEL_SLOTS), new SimpleContainer(FILTER_SLOTS));
+				new SimpleContainer(YIELD_SLOTS), new SimpleContainer(SLOTS_PER_CHEST), new SimpleContainer(FUEL_SLOTS), new SimpleContainer(FILTER_SLOTS), new SimpleContainer(BUILD_SLOTS));
 	}
 
 	/** Server-Konstruktor: arbeitet direkt auf den Kisten der Entity. */
 	public DrillRobotMenu(int containerId, Inventory inventory, DrillRobotEntity robot) {
-		this(containerId, inventory, robot.getId(), robot, robot.getInventories().yield(), robot.getInventories().supply(), robot.getInventories().fuel(), robot.getInventories().filter());
+		this(containerId, inventory, robot.getId(), robot, robot.getInventories().yield(), robot.getInventories().supply(), robot.getInventories().fuel(), robot.getInventories().filter(), robot.getInventories().build());
 	}
 
 	private DrillRobotMenu(int containerId, Inventory inventory, int robotId, @Nullable DrillRobotEntity robot,
-			Container yield, Container supply, Container fuel, Container filter) {
+			Container yield, Container supply, Container fuel, Container filter, Container build) {
 		super(ModMenus.DRILL_ROBOT, containerId);
 		this.robotId = robotId;
 		this.robot = robot;
@@ -81,6 +90,7 @@ public class DrillRobotMenu extends AbstractContainerMenu {
 		checkContainerSize(supply, SLOTS_PER_CHEST);
 		checkContainerSize(fuel, FUEL_SLOTS);
 		checkContainerSize(filter, FILTER_SLOTS);
+		checkContainerSize(build, BUILD_SLOTS);
 
 		addChest(yield, YIELD_Y, YIELD_SLOTS / 9, TAB_YIELD);
 		addChest(supply, SUPPLY_Y, SLOTS_PER_CHEST / 9, TAB_SUPPLY);
@@ -98,6 +108,9 @@ public class DrillRobotMenu extends AbstractContainerMenu {
 		}
 		for (int i = 0; i < FILTER_SLOTS; i++) {
 			this.addSlot(new FilterSlot(filter, i, FILTER_X + i * 18, FILTER_Y));
+		}
+		for (int i = 0; i < BUILD_SLOTS; i++) {
+			this.addSlot(new BuildSlot(build, i, BUILD_X + i * 18, BUILD_Y));
 		}
 	}
 
@@ -186,6 +199,23 @@ public class DrillRobotMenu extends AbstractContainerMenu {
 	@Override
 	public boolean canTakeItemForPickAll(ItemStack stack, Slot slot) {
 		return !(slot instanceof FilterSlot) && super.canTakeItemForPickAll(stack, slot);
+	}
+
+	/** Baukisten-Platz: nimmt nur erlaubte Baubloecke an (kein Kuehlmittel, kein Glas), nur im Tab "Vorrat" sichtbar. */
+	private class BuildSlot extends Slot {
+		BuildSlot(Container container, int slot, int x, int y) {
+			super(container, slot, x, y, Section.CONTAINER);
+		}
+
+		@Override
+		public boolean mayPlace(ItemStack stack) {
+			return de.bohrroboter.logic.BuildService.isBuildingForTest(stack);
+		}
+
+		@Override
+		public boolean isActive() {
+			return DrillRobotMenu.this.tab == TAB_SUPPLY;
+		}
 	}
 
 	/** Brennkammer-Platz: nimmt nur Brennstoff an (Item mit Brennwert), nur im Tab "Steuerung" sichtbar. */
