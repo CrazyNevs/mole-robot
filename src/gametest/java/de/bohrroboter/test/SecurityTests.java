@@ -372,6 +372,43 @@ public class SecurityTests {
 		});
 	}
 
+	/** Kuehlmittel (Eis, Packeis, Blaueis) im Vorrat wird nie verbaut, auch nicht ueber extraBuildBlocks: Stopp statt Eisbruecke. */
+	@GameTest(maxTicks = 400)
+	public void coolantIsNeverBuildMaterial(GameTestHelper helper) {
+		BohrConfig config = fastConfig();
+		config.buildFromYield = false;
+		config.extraBuildBlocks.add("minecraft:ice");
+		layerOne(helper);
+		fill(helper, 3, 5, 4, 3, 6, 4, Blocks.GRAVEL);
+		DrillRobotEntity robot = robot(helper, new ItemStack(Items.IRON_PICKAXE), new ItemStack(Items.ICE, 8), new ItemStack(Items.PACKED_ICE, 8), new ItemStack(Items.BLUE_ICE, 8));
+		robot.getController().setConfigOverride(config);
+		robot.getController().start();
+		helper.succeedWhen(() -> {
+			expectStopped(helper, robot, StopReason.NO_BUILD_BLOCK);
+			// Kuehlen darf Eis verbrauchen, aber im Loch darf kein Eisblock stehen
+			var hole = helper.getBlockState(new BlockPos(3, 5, 4));
+			check(helper, !hole.is(Blocks.ICE) && !hole.is(Blocks.PACKED_ICE) && !hole.is(Blocks.BLUE_ICE), "Kuehlmittel wurde verbaut: " + hole);
+		});
+	}
+
+	/** Ertragskiste als Notbehelf: nur billige Steine, nie Erze, Erde oder Kuehlmittel. */
+	@GameTest
+	public void yieldFallbackOnlyCheapStones(GameTestHelper helper) {
+		BohrConfig config = fastConfig();
+		net.minecraft.world.SimpleContainer supply = new net.minecraft.world.SimpleContainer(9);
+		net.minecraft.world.SimpleContainer yield = new net.minecraft.world.SimpleContainer(9);
+		yield.addItem(new ItemStack(Items.ICE, 4));
+		yield.addItem(new ItemStack(Items.IRON_ORE, 4));
+		yield.addItem(new ItemStack(Items.DIRT, 4));
+		BlockPos pos = helper.absolutePos(new BlockPos(1, 1, 1));
+		check(helper, !de.bohrroboter.logic.BuildService.placeBuild(helper.getLevel(), supply, yield, pos, Items.DIRT, false, config), "Nicht-Stein aus Ertragskiste verbaut");
+		yield.addItem(new ItemStack(Items.COBBLESTONE, 2));
+		check(helper, de.bohrroboter.logic.BuildService.placeBuild(helper.getLevel(), supply, yield, pos, Items.DIRT, false, config), "Bruchstein nicht verbaut");
+		check(helper, helper.getLevel().getBlockState(pos).is(Blocks.COBBLESTONE), "Kein Bruchstein gesetzt");
+		check(helper, count(yield, Items.ICE) == 4 && count(yield, Items.IRON_ORE) == 4 && count(yield, Items.DIRT) == 4, "Falsches Material entnommen");
+		helper.succeed();
+	}
+
 	/** Ohne Baublock bleibt das Loch offen und der Roboter meldet es, statt unbemerkt weiterzumachen. */
 	@GameTest(maxTicks = 400)
 	public void holeWithoutBlocksStops(GameTestHelper helper) {
