@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img alt="Minecraft 26.4" src="https://img.shields.io/badge/Minecraft-26.4-62b47a">
+  <img alt="Minecraft 26.4.1" src="https://img.shields.io/badge/Minecraft-26.4.1-62b47a">
   <img alt="Fabric" src="https://img.shields.io/badge/Loader-Fabric-dbd0b4">
   <img alt="Java 25" src="https://img.shields.io/badge/Java-25-e76f00">
   <img alt="License All Rights Reserved" src="https://img.shields.io/badge/License-All%20Rights%20Reserved-red">
@@ -13,7 +13,7 @@
 
 # Maulwurf – Tunnelbohrroboter
 
-*Ein selbstfahrender Bohrroboter für Minecraft (Fabric, Java Edition 26.4). Er gräbt Tunnel in der gewünschten Größe, sammelt alles
+*Ein selbstfahrender Bohrroboter für Minecraft (Fabric, Java Edition 26.4.1). Er gräbt Tunnel in der gewünschten Größe, sammelt alles
 ein, überbrückt Abgründe, dichtet Lava und Wasser ab und verlegt hinter sich Schienen und Fackeln.*
 
 Maulwurf (im Spiel: **Maulwurf**, englisch „Mole Robot“) setzen, Spitzhacke und Brennstoff hineinlegen, **Start** drücken und zusehen.
@@ -114,12 +114,12 @@ Die Schneeflocke im Temperaturbalken ist farbig, wenn Kühlmittel da sind. Werte
 
 ## Installation
 
-1. **Fabric Loader** für Minecraft **26.4** installieren ([fabricmc.net/use/installer](https://fabricmc.net/use/installer/)).
-2. **Fabric API** `0.169.3+26.4` oder neuer für 26.4 laden ([modrinth.com/mod/fabric-api](https://modrinth.com/mod/fabric-api/versions)).
+1. **Fabric Loader** für Minecraft **26.4.1** installieren ([fabricmc.net/use/installer](https://fabricmc.net/use/installer/)).
+2. **Fabric API** `0.170.0+26.4.1` oder neuer für 26.4.1 laden ([modrinth.com/mod/fabric-api](https://modrinth.com/mod/fabric-api/versions)).
 3. `bohrroboter-<Version>.jar` von der Seite [Releases](../../releases) laden.
 4. Beide `.jar`-Dateien in den Ordner `mods` legen (Windows: `%appdata%\.minecraft\mods`) und das Fabric-Profil starten.
 
-Benötigt **Java 25** (bringt der aktuelle Launcher mit). **Client und Server brauchen die Mod.** Nur Minecraft 26.4, keine Bedrock Edition.
+Benötigt **Java 25** (bringt der aktuelle Launcher mit). **Client und Server brauchen die Mod.** Nur Minecraft 26.4.1, keine Bedrock Edition.
 
 ## Konfiguration
 

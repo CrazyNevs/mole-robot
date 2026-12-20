@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img alt="Minecraft 26.4" src="https://img.shields.io/badge/Minecraft-26.4-62b47a">
+  <img alt="Minecraft 26.4.1" src="https://img.shields.io/badge/Minecraft-26.4.1-62b47a">
   <img alt="Fabric" src="https://img.shields.io/badge/Loader-Fabric-dbd0b4">
   <img alt="Java 25" src="https://img.shields.io/badge/Java-25-e76f00">
   <img alt="License All Rights Reserved" src="https://img.shields.io/badge/License-All%20Rights%20Reserved-red">
@@ -13,7 +13,7 @@
 
 # Maulwurf – Tunnel Boring Robot
 
-*A self-driving mining robot for Minecraft (Fabric, Java Edition 26.4). It digs tunnels of the size you choose, collects
+*A self-driving mining robot for Minecraft (Fabric, Java Edition 26.4.1). It digs tunnels of the size you choose, collects
 everything it mines, bridges gaps, seals lava and water, and lays rails and torches behind it.*
 
 Place the Mole (in game: **Mole Robot**), put a pickaxe and some fuel inside, press **Start**, and watch it dig. It mines like
@@ -114,13 +114,13 @@ The snowflake in the temperature bar is coloured when coolants are available. Va
 
 ## Installation
 
-1. Install the **Fabric Loader** for Minecraft **26.4** ([fabricmc.net/use/installer](https://fabricmc.net/use/installer/)).
-2. Download **Fabric API** `0.169.3+26.4` or newer for 26.4 ([modrinth.com/mod/fabric-api](https://modrinth.com/mod/fabric-api/versions)).
+1. Install the **Fabric Loader** for Minecraft **26.4.1** ([fabricmc.net/use/installer](https://fabricmc.net/use/installer/)).
+2. Download **Fabric API** `0.170.0+26.4.1` or newer for 26.4.1 ([modrinth.com/mod/fabric-api](https://modrinth.com/mod/fabric-api/versions)).
 3. Download `bohrroboter-<version>.jar` from the [Releases](../../releases) page.
 4. Put both `.jar` files into your `mods` folder (`%appdata%\.minecraft\mods` on Windows) and start the Fabric profile.
 
 Requires **Java 25** (the current launcher brings it). **Client and server both need the mod**; installing it on a server works like on a
-single player world. Only Minecraft 26.4 is supported. Bedrock Edition is not supported.
+single player world. Only Minecraft 26.4.1 is supported. Bedrock Edition is not supported.
 
 ## Configuration
 
